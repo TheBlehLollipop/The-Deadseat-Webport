@@ -33,8 +33,6 @@ body {
 	box-shadow: 0 0 1px 1px #2f2d35;
 }
 
-/* Status display */
-
 #status {
 	position: absolute;
 	left: 0;
@@ -44,7 +42,7 @@ body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	/* don't consume click events - make children visible explicitly */
+
 	visibility: hidden;
 }
 
@@ -119,7 +117,7 @@ body {
 	font-size: 1rem;
 	visibility: visible;
 }
-		</style>
+</style>
 		<link id='-gd-engine-icon' rel='icon' type='image/png' href='The Deadseat.icon.png' />
 <link rel='apple-touch-icon' href='The Deadseat.apple-touch-icon.png'/>
 
@@ -148,8 +146,7 @@ body {
 		</div>
 
 		<script>
-// Loads "The Deadseat.pck" from two split parts (same folder as this page) and joins them in the browser.
-// If your parts have different names, edit the two names in the list below.
+
 const PARTS = {
 	"The Deadseat.pck": {
 		files: ["The Deadseat.pck.001", "The Deadseat.pck.002"],
@@ -164,7 +161,7 @@ function showParts(text) {
 }
 window.fetch = async (input, init) => {
 	const url = typeof input === "string" ? input : (input instanceof URL ? input.href : input.url);
-	// decodeURIComponent so file names with spaces ("The Deadseat") still match
+
 	const path = decodeURIComponent(new URL(url, document.baseURI).pathname);
 	const name = Object.keys(PARTS).find((n) => path.endsWith("/" + n));
 	if (!name) {
@@ -189,7 +186,7 @@ window.fetch = async (input, init) => {
 		headers: { "Content-Type": type, "Content-Length": String(blob.size) },
 	});
 };
-		</script>
+</script>
 		<script src="The Deadseat.js"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"executable":"The Deadseat","experimentalVK":false,"fileSizes":{"The Deadseat.pck":191858224,"The Deadseat.wasm":49126045},"focusCanvas":true,"gdextensionLibs":[]};
@@ -282,7 +279,7 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgressInner.style.width = `${(current / total) * 100}%`;
 					setStatusMode('progress');
 					if (current === total) {
-						// wait for progress bar animation
+
 						setTimeout(() => {
 							setStatusMode('indeterminate');
 						}, 500);
@@ -297,7 +294,7 @@ const engine = new Engine(GODOT_CONFIG);
 		}, displayFailureNotice);
 	}
 }());
-		</script>
+</script>
 	</body>
 </html>
 
