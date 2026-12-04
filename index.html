@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>coi test</title>
+<pre id="out">starting</pre>
+<script>
+const out = document.getElementById('out');
+function show() {
+  out.textContent = JSON.stringify({
+    crossOriginIsolated: self.crossOriginIsolated,
+    SharedArrayBuffer: typeof SharedArrayBuffer,
+    controlled: !!navigator.serviceWorker.controller
+  });
+}
+(async () => {
+  if (self.crossOriginIsolated) return show();
+  if (!('serviceWorker' in navigator)) { out.textContent = 'no serviceWorker'; return; }
+  try {
+    const reg = await navigator.serviceWorker.register('coi-sw.js');
+    if (!navigator.serviceWorker.controller && !sessionStorage.coiReloaded) {
+      sessionStorage.coiReloaded = '1';
+      await navigator.serviceWorker.ready;
+      location.reload();
+      return;
+    }
+  } catch (e) { out.textContent = 'register failed: ' + e; return; }
+  show();
+})();
+</script>
