@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
+<script>
+(async()=>{if(self.crossOriginIsolated||!('serviceWorker' in navigator))return;
+try{await navigator.serviceWorker.register('coi-sw.js');
+if(!navigator.serviceWorker.controller&&!sessionStorage.coiReloaded){sessionStorage.coiReloaded='1';await navigator.serviceWorker.ready;location.reload();}}catch(e){console.error(e)}})();
+</script>
+
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no">
 		<title>The Deadseat</title>
